@@ -21,6 +21,7 @@ namespace SomeNamespace
 #endif
 #if NET7_0_OR_GREATER
         global::System.IParsable<MyId>, global::System.ISpanParsable<MyId>,
+        global::System.Numerics.IEqualityOperators<MyId, MyId, bool>, global::System.Numerics.IComparisonOperators<MyId, MyId, bool>,
 #endif
 #if NET8_0_OR_GREATER
         global::System.IUtf8SpanParsable<MyId>, global::System.IUtf8SpanFormattable,
@@ -200,7 +201,7 @@ namespace SomeNamespace
 #endif
             global::System.ReadOnlySpan<char> format,
             global::System.IFormatProvider? provider)
-            => Value.TryFormat(destination, out charsWritten, format);
+            => Value.TryFormat(destination, out charsWritten, format, provider);
 
         /// <inheritdoc cref="global::System.ISpanFormattable"/>
         public bool TryFormat(

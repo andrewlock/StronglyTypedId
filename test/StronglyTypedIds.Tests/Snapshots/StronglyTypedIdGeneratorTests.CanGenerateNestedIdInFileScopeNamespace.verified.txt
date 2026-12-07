@@ -23,9 +23,13 @@ namespace SomeNamespace
 #endif
 #if NET7_0_OR_GREATER
         global::System.IParsable<MyId>, global::System.ISpanParsable<MyId>,
+        global::System.Numerics.IEqualityOperators<MyId, MyId, bool>, global::System.Numerics.IComparisonOperators<MyId, MyId, bool>,
 #endif
 #if NET8_0_OR_GREATER
         global::System.IUtf8SpanFormattable,
+#endif
+#if NET10_0_OR_GREATER
+        global::System.IUtf8SpanParsable<MyId>,
 #endif
     global::System.IComparable<MyId>, global::System.IEquatable<MyId>, global::System.IFormattable
     {
@@ -228,6 +232,24 @@ namespace SomeNamespace
             global::System.ReadOnlySpan<char> format,
             global::System.IFormatProvider? provider)
             => Value.TryFormat(utf8Destination, out bytesWritten, format);
+#endif
+#if NET10_0_OR_GREATER
+        /// <inheritdoc cref="global::System.IUtf8SpanParsable{TSelf}.Parse(global::System.ReadOnlySpan{byte}, global::System.IFormatProvider?)" />
+        public static MyId Parse(global::System.ReadOnlySpan<byte> utf8Text, global::System.IFormatProvider? provider)
+            => new(global::System.Guid.Parse(utf8Text, provider));
+
+        /// <inheritdoc cref="global::System.IUtf8SpanParsable{TSelf}.TryParse(global::System.ReadOnlySpan{byte}, global::System.IFormatProvider?, out TSelf)" />
+        public static bool TryParse(global::System.ReadOnlySpan<byte> utf8Text, global::System.IFormatProvider? provider, out MyId result)
+        {
+            if (global::System.Guid.TryParse(utf8Text, provider, out var guid))
+            {
+                result = new(guid);
+                return true;
+            }
+
+            result = default;
+            return false;
+        }
 #endif
     }
     }
