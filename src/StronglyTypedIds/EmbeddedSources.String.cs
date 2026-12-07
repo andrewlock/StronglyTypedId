@@ -9,6 +9,7 @@ internal static partial class EmbeddedSources
     #endif
     #if NET7_0_OR_GREATER
             global::System.IParsable<PLACEHOLDERID>, global::System.ISpanParsable<PLACEHOLDERID>,
+            global::System.Numerics.IEqualityOperators<PLACEHOLDERID, PLACEHOLDERID, bool>, global::System.Numerics.IComparisonOperators<PLACEHOLDERID, PLACEHOLDERID, bool>,
     #endif
             global::System.IComparable<PLACEHOLDERID>, global::System.IEquatable<PLACEHOLDERID>, global::System.IFormattable
         {

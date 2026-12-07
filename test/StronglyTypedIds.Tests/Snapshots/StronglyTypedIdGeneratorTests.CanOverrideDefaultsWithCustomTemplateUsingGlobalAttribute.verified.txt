@@ -20,6 +20,7 @@
 #endif
 #if NET7_0_OR_GREATER
         global::System.IParsable<MyId>, global::System.ISpanParsable<MyId>,
+        global::System.Numerics.IEqualityOperators<MyId, MyId, bool>, global::System.Numerics.IComparisonOperators<MyId, MyId, bool>,
 #endif
         global::System.IComparable<MyId>, global::System.IEquatable<MyId>, global::System.IFormattable
     {

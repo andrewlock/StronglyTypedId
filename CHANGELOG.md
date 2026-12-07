@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+Features
+* Implement `IEqualityOperators<TSelf, TSelf, bool>` and `IComparisonOperators<TSelf, TSelf, bool>` on all built-in templates (.NET 7+), so IDs can be used with generic math constraints
+* Implement `IUtf8SpanParsable<TSelf>` for `Guid`-backed IDs on .NET 10+
+
+Fixes
+* `ISpanFormattable.TryFormat` for `int` and `long` IDs now passes the `IFormatProvider` to the underlying value instead of ignoring it
+
 ## [v1.0.0-beta08]
 
 Fixes

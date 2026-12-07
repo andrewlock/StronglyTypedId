@@ -9,6 +9,7 @@ internal static partial class EmbeddedSources
     #endif
     #if NET7_0_OR_GREATER
             global::System.IParsable<PLACEHOLDERID>, global::System.ISpanParsable<PLACEHOLDERID>,
+            global::System.Numerics.IEqualityOperators<PLACEHOLDERID, PLACEHOLDERID, bool>, global::System.Numerics.IComparisonOperators<PLACEHOLDERID, PLACEHOLDERID, bool>,
     #endif
     #if NET8_0_OR_GREATER
             global::System.IUtf8SpanParsable<PLACEHOLDERID>, global::System.IUtf8SpanFormattable,
@@ -188,7 +189,7 @@ internal static partial class EmbeddedSources
     #endif
                 global::System.ReadOnlySpan<char> format,
                 global::System.IFormatProvider? provider)
-                => Value.TryFormat(destination, out charsWritten, format);
+                => Value.TryFormat(destination, out charsWritten, format, provider);
     
             /// <inheritdoc cref="global::System.ISpanFormattable"/>
             public bool TryFormat(
